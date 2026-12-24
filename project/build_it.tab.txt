@@ -1,0 +1,19 @@
+{"title": "Build it", "about": "Imprime y monta el llavero", "show": "build", "format": "3.154",
+ "buy": [
+  {"name": "Filamento {material} blanco, 1,75 mm", "parts": ["cuerpo.part"], "note": "Unos {grams as mass} por llavero, más el borde de adherencia", "count": 1, "inputs": ["material = PETG or PLA"]},
+  {"name": "Filamento {material} verde, 1,75 mm", "parts": ["banda.part"], "note": "Menos de 1 g por llavero; vale cualquier color", "count": 1, "inputs": ["material = PETG or PLA"]}],
+ "tools": ["Alicates de corte pequeños", "Lija de grano 220", "Gafas de protección", "Pegamento de cianoacrilato", "Una moneda"],
+ "inputs": ["cuerpo.loop_hole >= 4.5 mm", "cuerpo.loop_t <= 5 mm", "banda.bore = 14.4 mm", "banda.height = 4 mm", "anilla.od = 25 mm"],
+ "making": [
+  {"parts": ["cuerpo.part"], "inputs": [
+   "method = print"], "steps": [
+   {"title": "Imprime el volante de pie", "note": "Plumas abajo y asa arriba.\nActiva en el laminador un borde (brim) de 4 mm: las puntas apoyan muy poco en la cama.\nUsa las temperaturas que indica la bobina. El PLA se ablanda en un coche al sol: mejor PETG.\nNo dejes la impresora funcionando sin vigilancia.\nEspera a que la cama se enfríe antes de despegarlo.", "do": "printer_3d"},
+   {"title": "Recorta el borde y los hilos", "note": "Ponte gafas de protección: los trozos saltan.\nSujétalo por la punta redonda, no por las plumas.\nCorta el borde (brim) alejando los alicates de los dedos.\nLija las puntas hasta que no raspen.", "do": {"tool": "sandpaper", "on": "feet"}}]},
+  {"parts": ["banda.part"], "inputs": [
+   "method = print"], "steps": [
+   {"title": "Imprime la banda de color", "note": "Plana sobre la cama, con el otro color. No dejes la impresora sin vigilancia.\nQuita cualquier rebaba del interior.", "do": "printer_3d"}]}],
+ "steps": [
+  {"title": "Encaja la banda en la punta", "note": "Ponla antes que la anilla. Pruébala primero en seco.\nPon una gota pequeña de cianoacrilato en la ranura, sin tocarla con los dedos y con el lugar ventilado.\nPasa la banda por encima del asa, con la abertura hacia el saliente trasero.\nEmpuja recto: se abre al pasar la cabeza y salta dentro de la ranura, enrasada. El lado con el bisel interior va hacia el asa. Deja curar el pegamento el tiempo que indique su envase antes de tocarla.", "moves": [{"add": "banda", "on": "cuerpo", "from": "+z", "by": "snap"}]},
+  {"title": "Pasa la anilla por el asa", "note": "Usa una anilla cuyo vendedor declare que cumple el límite de liberación de níquel de la UE.\nSepara un extremo con una moneda, no con la uña, y aparta los dedos de la moneda por si resbala.\nMételo por el agujero y gira la anilla hasta que las dos vueltas queden dentro.", "moves": [{"add": "anilla", "on": "cuerpo", "from": "+z"}]},
+  {"title": "Tira para comprobarlo", "note": "Tira de la anilla con la mano y mira si el asa tiene grietas o capas abiertas. Si las tiene, vuelve a imprimirlo.\nSi lo vendes o lo regalas, ponle una etiqueta: «No es un juguete. Contiene piezas pequeñas; no apto para menores de 3 años.»", "show": ["cuerpo", "banda", "anilla"]}],
+ "flexible": ["banda", "anilla"]}

@@ -1,0 +1,68 @@
+partdown 2
+part "Volante" {
+  material "PETG"
+  color "#f6f4ee"
+  made by print(walls: 4, infill: 100, supports: false)
+  or made by print(walls: 4, infill: 100, supports: false), material "PLA", warning "Se ablanda dentro de un coche al sol"
+  or made by print(process: "SLS"), material "PA12"
+
+  param tip_r: length = 16 in 14..19 "Radio en la punta de las plumas"
+  param thick: length = 1.2 in 1..2 "Grosor de las plumas"
+  param twist: angle = 7 in 4..9 "Giro de cada pluma"
+  param quill_d: length = 3.25 in 2.8..3.3 "Grosor del cañón"
+  param loop_hole: length = 5 in 4.5..5.5 "Agujero para la anilla"
+  param loop_t: length = 4.8 in 3.2..5 "Grosor del asa"
+  param loop_wall: length = 3.7 in 2.4..4 "Ancho del asa a cada lado"
+
+  // Each feather leans from the tip circle in to the nose.
+  let lean = atan2(tip_r - 7, 28)
+  let s = sin(lean)
+  let c = cos(lean)
+  let up = 28.2 / c
+
+  // One feather, turned a little so it tucks behind its neighbour. The blunt foot sticks to the bed.
+  frame leaf = place(origin: [0, -tip_r, 0], z: [sin(twist), -c * cos(twist), s * cos(twist)], x: [cos(twist), c * sin(twist), -s * sin(twist)])
+  sketch vane_plan on leaf {
+    outline = path([-1.4, -1], line([1.4, -1]), spline([[3.7, 1.5], [4.7, 3.7], [4.9, 6.3], [4.5, 9.5], [3.2, 13.8], [0.9, 18.5]]), line([-0.9, 18.5]), spline([[-3.2, 13.8], [-4.5, 9.5], [-4.9, 6.3], [-4.7, 3.7], [-3.7, 1.5], [-1.4, -1]]))
+  }
+  feather = extrude(vane_plan, thick, both: true)
+
+  // The quill stands proud of the feather and carries it to the nose.
+  sketch quill_foot on place(origin: [0, -tip_r - s, -c], z: [0, s, c], x: [1, 0, 0]) { a = circle(d: quill_d - 0.5, center: [0, -0.4]) }
+  sketch quill_head on place(origin: [0, -tip_r + s * up, c * up], z: [0, s, c], x: [1, 0, 0]) { b = circle(d: quill_d) }
+  quill = loft([quill_foot, quill_head])
+  crown = spin(feather + quill, count: 12, about: z)
+
+  // Stands for the thread that ties the quills together.
+  sketch tie_section on xz { knot = circle(d: 2, center: [tip_r - 21.5 * tan(lean), 21.5]) }
+  tie = revolve(tie_section, axis: y)
+
+  // Nose, with a groove that holds the band flush with the head. The slope above the groove prints without support.
+  sketch nose_section on xz {
+    half = path([5.2, 26.6], line([7.8, 26.6]), line([8.3, 27.1]), line([8.3, 29]), line([7.3, 29]), line([7, 29.3]), line([7, 32.4]), line([8, 33.4]), line([8.3, 33.4]), line([8.3, 34.7]), arc([0, 43], center: [0, 34.7], way: ccw), line([0, 31.8]))
+  }
+  nose = revolve(nose_section, axis: y)
+
+  // Key at the back that stops the band from turning.
+  sketch key_plan on xy(28.5) { key = rect(2, 1.7, center: [0, 7.45]) }
+  band_key = extrude(key_plan, 4.9)
+
+  // Loop for the split ring.
+  sketch loop_plan on xz {
+    arch = circle(d: loop_hole + 2 * loop_wall, center: [0, 46])
+    root = rect(loop_hole + 2 * loop_wall, 8, center: [0, 42])
+    outline = arch + root
+  }
+  loop = extrude(loop_plan, loop_t, both: true)
+  sketch eye_plan on xz { eye = circle(d: loop_hole, center: [0, 46]) }
+  eye = cut(eye_plan)
+  soft_loop = fillet(edges(loop.start + loop.end, eye), 0.7)
+
+  // Flat feet for the print bed.
+  feet = cut(below: xy(0))
+
+  // Printed standing on the feather tips, so nothing needs support.
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame band_seat = place(origin: [0, 0, 29], z: [0, 0, 1], x: [1, 0, 0])
+  frame ring_seat = place(origin: [0, 0, 46.4], z: [0, 1, 0], x: [1, 0, 0])
+}

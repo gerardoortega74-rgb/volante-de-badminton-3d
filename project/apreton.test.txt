@@ -1,0 +1,42 @@
+{
+ "title": "Apretón en pluma",
+ "format": "3.154",
+ "target": 2,
+ "body": "cuerpo",
+ "inputs": [
+  "cuerpo.tip_r - 7"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1efub962166136261;axis=z;parts=1od3c,1,1 e7atj,1,1;1od3c:contact=-17.9,17.9,-8.2,8.2 -17.9,17.9,-8.2,8.1 0,52.2,29,33;e7atj:contact=-17.9,17.9,-1.4,1.4 -17.9,17.9,-12.5,12.5 0,52.2,45.4,52.2;1od3c:material=PETG;cuerpo.tip_r - 7=9;#=qd1m0q",
+  "touches": "0=0.49;0:1od3c=0.49;1=0",
+  "strength": "formed=",
+  "answer": "source=d1efub962166136261;axis=z;solid=543848895;strength=2957819743;up=[0,0,1];asked=474112250;seconds=34",
+  "edges": "1wvxigs=x -15.91~-15.91 -16.9~-11.18 near min0:-15.7 min:-16.9,y 1.9~1.9 0.86~4.8 near min:0.86 max:4.8,z 3.01~3.01 0~17.4 near min:0 max:17.4|crown flat [0.94,0.12,-0.3] from [-15.7,-4.8,0] to [-9.7,4.1,17.28] 0t7z-10xk-61-g19c-@y731"
+ },
+ "partBox": [
+  [-17.86,-17.86,0],
+  [17.86,17.86,52.2]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Punta sujeta",
+   "faces": [
+    "nose convex [0,0,-1] from [-8.3,-8.3,33.4] to [8.3,8.3,34.7] 0t7z-klc9-25-jlfs-macx-@ov8i"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Apretón",
+   "faces": [
+    "crown flat [-0.94,-0.12,0.3] from [-16.9,1.33,0] to [-11.38,4.79,16.89] 0t7z-o4ff-45-y3ad-@1cp0"
+   ],
+   "spot": [-15.97,2.37,3.01],
+   "newtons": [20,0,0]
+  }
+ ]
+}

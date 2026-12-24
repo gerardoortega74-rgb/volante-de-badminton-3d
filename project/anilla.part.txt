@@ -1,0 +1,15 @@
+partdown 2
+part "Anilla de llavero" {
+  material "304 stainless"
+  color "#c3c7cb"
+  bought
+  designation "Anilla partida plana de acero, 25 mm"
+  param od: length = 25 "Diámetro exterior"
+
+  // rough: the two coils of a real split ring are drawn as one, with a groove between them.
+  sketch plan on yz { outline = circle(d: od, center: [0, od / 2 - 1]) - circle(d: od - 4, center: [0, od / 2 - 1]) }
+  coils = extrude(plan, 2.8, both: true)
+  sketch gap_plan on yz { gap = circle(d: od + 2, center: [0, od / 2 - 1]) - circle(d: od - 0.8, center: [0, od / 2 - 1]) }
+  gap = cut(gap_plan, depth: 0.3, both: true)
+  frame wire = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

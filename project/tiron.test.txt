@@ -1,0 +1,53 @@
+{
+ "title": "Probar tirón",
+ "format": "3.154",
+ "target": 2,
+ "body": "cuerpo",
+ "inputs": [],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1efub962166136261;axis=z;parts=1od3c,1,1 e7atj,1,1;1od3c:contact=-17.9,17.9,-8.2,8.2 -17.9,17.9,-8.2,8.1 0,52.2,29,33;e7atj:contact=-17.9,17.9,-1.4,1.4 -17.9,17.9,-12.5,12.5 0,52.2,45.4,52.2;#=1pmqobw",
+  "touches": "0=0;1=0.55;1:e7atj=0.55",
+  "strength": "formed=",
+  "answer": "source=d1efub962166136261;axis=z;solid=543848895;strength=2957819743;up=[0,0,1];asked=3112770504;seconds=29",
+  "edges": "etd6xe=z 0~9 0~17.4 near min:0 max:17.4"
+ },
+ "partBox": [
+  [-17.86,-17.86,0],
+  [17.86,17.86,52.2]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Plumas sujetas",
+   "faces": [
+    "crown flat [-0.94,-0.12,0.3] from [-16.9,1.33,0] to [-11.38,4.79,16.89] 0t7z-o4ff-45-y3ad-@1cp0",
+    "crown flat [-0.76,-0.58,0.3] from [-16.19,-7.25,0] to [-10.56,-3.29,16.89] 0t7z-o4ff-44-1asy-@7bjd",
+    "crown flat [-0.37,-0.88,0.3] from [-11.98,-13.89,0] to [-6.9,-9.16,16.89] 0t7z-o4ff-49-45t2-@d7sx",
+    "feather flat [0.12,-0.94,0.3] from [-4.79,-16.9,0] to [-1.33,-11.38,16.89] 0t7z-m3x4-45-psty-@vtj3",
+    "crown flat [0.58,-0.76,0.3] from [3.29,-16.19,0] to [7.25,-10.56,16.89] 0t7z-m3x4-44-gr31-@kxxo",
+    "crown flat [0.88,-0.37,0.3] from [9.16,-11.98,0] to [13.89,-6.9,16.89] 0t7z-m3x4-49-aqjx-@high",
+    "crown flat [0.94,0.12,0.3] from [11.38,-4.79,0] to [16.9,-1.33,16.89] 0t7z-s0yb-45-02w5-@50b6",
+    "crown flat [0.76,0.58,0.3] from [10.56,3.29,0] to [16.19,7.25,16.89] 0t7z-s0yb-44-us3w-@61h3",
+    "crown flat [0.37,0.88,0.3] from [6.9,9.16,0] to [11.98,13.89,16.89] 0t7z-s0yb-49-ssro-@txsg",
+    "crown flat [-0.12,0.94,0.3] from [1.33,11.38,0] to [4.79,16.9,16.89] 0t7z-ahhc-45-scum-@koat",
+    "crown flat [-0.58,0.76,0.3] from [-7.25,10.56,0] to [-3.29,16.19,16.89] 0t7z-ahhc-44-upnj-@hifq",
+    "crown flat [-0.88,0.37,0.3] from [-13.89,6.9,0] to [-9.16,11.98,16.89] 0t7z-ahhc-49-v7k3-@zajv"
+   ],
+   "between": {
+    "z": [0,9]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Tirón",
+   "faces": [
+    "eye hole [0,1,0] from [-2.5,-1.7,43.51] to [2.5,1.7,48.49] 0t7z-lpm3-214-@xqey"
+   ],
+   "newtons": [0,0,100]
+  }
+ ]
+}

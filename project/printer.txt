@@ -1,0 +1,1 @@
+{"name": "Artillery Sidewinder X2", "bed": [300, 300, 400]}

@@ -1,0 +1,9 @@
+partdown 2
+assembly "Llavero volante de bádminton" {
+  use cuerpo = part("cuerpo.part")
+  use banda = part("banda.part")
+  use anilla = part("anilla.part")
+  joint clip = fixed(cuerpo.band_seat, banda.foot, same_way: true)
+  joint swing = revolute(cuerpo.ring_seat, anilla.wire, same_way: true, limit: -30..30 deg, at: 0 deg)
+  check no_collisions()
+}
